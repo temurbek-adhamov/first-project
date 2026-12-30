@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Prompt Engineering kursi | Najot Ta’lim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ishingizdagi takroriy vazifalarni AI’ga topshirishni o‘rganing. 2 oy, 16 dars, haftada 2 kun. Offline, noldan. Toshkent, Samarqand va Farg‘ona.">
+<meta name="theme-color" content="#F1C84E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hisobotni hali ham qo‘lda qilasizmi?">
+<meta property="og:description" content="Najot Ta’lim, Prompt Engineering kursi: 2 oy, 16 dars. Ishingizni AI’ga topshirishni o‘rganing.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="preload" href="assets/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" id="bosh">
+  <video id="film" class="film" src="assets/film.mp4" poster="assets/stol.webp" muted playsinline preload="auto" aria-label="Qog‘oz uyumi bosgan stol tozalanadi, ustida noutbuk va bitta hisobot varag‘i qoladi"></video>
+  <div class="over">
+    <header class="wrap top">
+      <a class="name" href="#bosh">Najot Ta’lim</a>
+      <nav aria-label="Asosiy">
+        <a class="wide" href="#dastur">Dastur</a>
+        <a class="wide" href="#guruhlar">Guruhlar va narx</a>
+        <a class="wide" href="tel:+998788889888">+998 78 888 98 88</a>
+        <a class="btn small" href="#ariza">Konsultatsiya olish</a>
+      </nav>
+    </header>
+    <div class="wrap lead">
+      <h1>Hisobotni hali ham qo‘lda qilasizmi?</h1>
+      <p>Ishingizni AI’ga topshirishni o‘rganing. Prompt Engineering kursi: 2 oy, 16 dars. Haftada 2 kun, 2 soatdan. Offline, noldan.</p>
+      <div class="ask">
+        <p>Shu hujjatlardan dekabr hisobotini tuz. Direktor uchun bir betda.</p>
+        <div><strong id="holat" aria-live="polite">Namuna</strong><button class="btn" id="yubor" type="button">Yuborish</button></div>
+      </div>
+      <a class="go" href="#ariza">Bepul konsultatsiya olish</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="dark proof">
+  <div class="wrap">
+    <p class="big">Bu kursda 1 700 dan ortiq odam o‘qigan</p>
+    <p>2025-yil iyuldan beri 81 ta guruh ochilgan. To‘lov qilganlarning yarmi 30 yoshdan katta: orada buxgalter, bankchi, o‘qituvchi va tadbirkorlar bor.</p>
+  </div>
+</section>
+
+<section class="white" id="sinov">
+  <div class="wrap stack">
+    <div class="split">
+      <h2>ChatGPT’ni bilasiz. Ishlata olasizmi?</h2>
+      <p>Kasbingizni tanlang va topshiriqqa bo‘lak qo‘shing. Ortiqcha qog‘oz kamayib, javob aniqlashadi.</p>
+    </div>
+    <div class="seg" id="kasb" role="group" aria-label="Kasb">
+      <button type="button" aria-pressed="true">Buxgalter</button>
+      <button type="button" aria-pressed="false">O‘qituvchi</button>
+      <button type="button" aria-pressed="false">Tadbirkor</button>
+    </div>
+    <div class="lab">
+      <div class="bits">
+        <p class="task"><strong>Vazifa.</strong> <span id="vazifa">Dekabr xarajatlarini tahlil qil.</span></p>
+        <button type="button" class="bit" aria-pressed="false"><i aria-hidden="true"></i><span><strong>Rol.</strong> <span>Sen tajribali buxgaltersan.</span></span></button>
+        <button type="button" class="bit" aria-pressed="false"><i aria-hidden="true"></i><span><strong>Kontekst.</strong> <span>Ma’lumot ilovadagi Excel faylida.</span></span></button>
+        <button type="button" class="bit" aria-pressed="false"><i aria-hidden="true"></i><span><strong>Format.</strong> <span>Jadval va bitta xulosa ber.</span></span></button>
+      </div>
+      <div class="pile" id="uyum">
+        <b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b>
+        <div class="sheet" aria-live="polite">
+          <p class="cap"><span>AI javobi, namuna</span><span id="baho">Umumiy gap</span></p>
+          <div id="javob"><p>Xarajatlarni tahlil qilish uchun ularni toifalarga ajrating va oldingi davr bilan solishtiring.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grey" id="dastur">
+  <div class="wrap stack">
+    <div class="split">
+      <h2>16 darsda qo‘l mehnatini AI’ga o‘tkazasiz</h2>
+      <p>Oxirgi darsda, Demo Day’da, o‘z ishingizdagi muammo uchun qurgan yechimingizni himoya qilasiz.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile y"><div><h3>Prompt asoslari</h3><ol><li>Prompt anatomiyasi</li><li>AI bilan professional ishlash</li></ol></div><img src="assets/prompt.webp" alt="" loading="lazy"></article>
+      <article class="tile w"><div><h3>Tadqiqot va ma’lumot</h3><ol start="3"><li>NotebookLM: hujjatlaringiz bilan suhbat</li><li>AI Data Analyst: jadval tahlili</li><li>Deep Research: manbali tadqiqot</li></ol></div><img src="assets/data.webp" alt="" loading="lazy"></article>
+      <article class="tile l"><div><h3>Rasm va video</h3><ol start="6"><li>Rasm yaratish</li><li>Rasmni tahrirlash va uslub</li><li>Mini-loyiha: shaxsiy kitob</li><li>AI video</li></ol></div><img src="assets/media.webp" alt="" loading="lazy"></article>
+      <article class="tile k"><div><h3>Mahsulot va avtomatlashtirish</h3><ol start="10"><li>Web-ilova</li><li>Landing va dashboard</li><li>AI bot va Telegram Mini App</li><li>Ish jarayonini avtomatlashtirish</li><li>Shaxsiy AI yordamchi</li><li>Yakuniy loyiha</li><li>Demo Day: loyiha himoyasi</li></ol></div><img src="assets/bot.webp" alt="" loading="lazy"></article>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="guruhlar">
+  <div class="wrap plan">
+    <div class="stack tight">
+      <h2>Yaqin guruhlar</h2>
+      <div class="seg" id="shahar" role="group" aria-label="Shahar">
+        <button type="button" aria-pressed="true" data-s="">Hammasi</button>
+        <button type="button" aria-pressed="false" data-s="Toshkent">Toshkent</button>
+        <button type="button" aria-pressed="false" data-s="Samarqand">Samarqand</button>
+        <button type="button" aria-pressed="false" data-s="Farg‘ona">Farg‘ona</button>
+      </div>
+      <!-- Guruhlar ERP’dan olingan (kurs 58). Sanasi o‘tgan qator o‘zi yashirinadi. -->
+      <ul class="groups" id="royxat">
+        <li data-d="2027-01-12" data-s="Samarqand"><strong>12-yanvar</strong><span>Samarqand<small>14:00</small></span><a href="#ariza">Tanlash</a></li>
+        <li data-d="2027-01-25" data-s="Toshkent"><strong>25-yanvar</strong><span>Toshkent, Chilonzor</span><a href="#ariza">Tanlash</a></li>
+        <li data-d="2027-01-26" data-s="Samarqand"><strong>26-yanvar</strong><span>Samarqand<small>16:30</small></span><a href="#ariza">Tanlash</a></li>
+        <li data-d="2027-01-28" data-s="Farg‘ona"><strong>28-yanvar</strong><span>Farg‘ona</span><a href="#ariza">Tanlash</a></li>
+        <li data-d="2027-01-29" data-s="Farg‘ona"><strong>29-yanvar</strong><span>Farg‘ona</span><a href="#ariza">Tanlash</a></li>
+        <li data-d="2027-02-02" data-s="Toshkent"><strong>2-fevral</strong><span>Toshkent, Xadra</span><a href="#ariza">Tanlash</a></li>
+      </ul>
+      <p class="soft" id="bosh-royxat" hidden>Bu yerda hozircha ochiq sana yo‘q. Keyingi guruhni operator aytadi.</p>
+      <p class="soft">Vaqti yozilmagan guruhlarning dars soatini operator aytadi.</p>
+    </div>
+    <div class="price">
+      <div data-n="Toshkent"><h3>Toshkent</h3><p class="sum">1 500 000 so‘m</p><p>oyiga, 2 oy</p></div>
+      <div data-n="Viloyat"><h3>Samarqand va Farg‘ona</h3><p class="sum">1 250 000 so‘m</p><p>oyiga, 2 oy</p></div>
+      <p class="need"><strong>O‘zingiz bilan:</strong> shaxsiy noutbuk. Dasturlashni bilish shart emas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap plan ask-us">
+    <h2>Yozilishdan oldin so‘raladigan savollar</h2>
+    <div class="faq">
+      <details open><summary>Ishlayman, ulguramanmi?</summary><p>Darslar haftada 2 kun, 2 soatdan. Operator ish jadvalingizga to‘g‘ri keladigan guruhni topib beradi.</p></details>
+      <details><summary>AI bu ChatGPT-ku, nimasini o‘rganaman?</summary><p>ChatGPT kursdagi vositalardan bittasi. Siz AI’ni hujjat, jadval va Telegram bilan ulab, takroriy ishni unga topshirishni o‘rganasiz.</p></details>
+      <details><summary>Yoshim katta, texnikaga usta emasman</summary><p>Kurs noldan boshlanadi. To‘lov qilganlarning yarmi 30 yoshdan katta.</p></details>
+      <details><summary>Onlayn o‘qisa bo‘ladimi?</summary><p>Yo‘q, darslar filialda, ustoz bilan o‘tadi.</p></details>
+      <details><summary>Kurs kimga mos emas?</summary><p>AI orqali tez pul topmoqchi bo‘lganlarga. Dasturchi bo‘lmoqchi bo‘lsangiz, sizga AI Coding kursi yaxshiroq mos keladi.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="end" id="oxir">
+  <div class="scene" aria-hidden="true"><img src="assets/kun.webp" alt="" loading="lazy"><img class="eve" src="assets/kech.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <form id="ariza" novalidate>
+      <h2>Kurs sizga mosmi? Bepul maslahatda aniqlaymiz</h2>
+      <p>Operator qo‘ng‘iroq qilib, filial, dars vaqti va guruh sanasini aytadi.</p>
+      <label for="ism">Ismingiz</label>
+      <input id="ism" name="ism" type="text" autocomplete="name" maxlength="80" aria-describedby="ism-x">
+      <p class="err" id="ism-x" hidden>Ismingizni yozing</p>
+      <label for="telefon">Telefon raqamingiz</label>
+      <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" value="+998 " aria-describedby="telefon-x">
+      <p class="err" id="telefon-x" hidden>Raqamni to‘liq yozing: +998 90 123 45 67</p>
+      <label for="guruh">Qaysi guruh qulay?</label>
+      <select id="guruh" name="guruh"><option>Hali bilmayman</option></select>
+      <input class="hp" name="sayt" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Bepul konsultatsiya olish</button>
+      <p class="err" id="xato" role="alert" hidden>Ariza ketmadi. Qayta urinib ko‘ring yoki qo‘ng‘iroq qiling: <a href="tel:+998788889888">+998 78 888 98 88</a></p>
+    </form>
+    <div class="thanks" id="rahmat" tabindex="-1" hidden>
+      <h2>Arizangiz qabul qilindi</h2>
+      <p>Operator siz bilan bog‘lanadi. Kutgingiz kelmasa, o‘zingiz qo‘ng‘iroq qiling:</p>
+      <p><a href="tel:+998788889888">+998 78 888 98 88</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="dark">
+  <div class="wrap foot">
+    <strong>Najot Ta’lim</strong>
+    <span>2018-yildan beri offline IT ta’lim</span>
+    <span>Toshkent shahri, Chilonzor tumani, Qatortol ko‘chasi, 1-uy</span>
+    <a href="tel:+998788889888">+998 78 888 98 88</a>
+  </div>
+</footer>
+<a class="bar" id="bar" href="#ariza" hidden>Bepul konsultatsiya olish</a>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "prompt-engineering-sayt",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

@@ -28,8 +28,8 @@ test('Bitrix xato bersa, sayt muvaffaqiyat demaydi', async () => { reply = { err
 test('webhook yo‘q bo‘lsa 503', async () => { const h = process.env.BITRIX_WEBHOOK_URL; delete process.env.BITRIX_WEBHOOK_URL; assert.equal((await send(good)).status, 503); process.env.BITRIX_WEBHOOK_URL = h; });
 test('noto‘g‘ri raqam va buzuq so‘rov rad etiladi', async () => { assert.equal((await send({ ...good, telefon: '123' })).status, 422); assert.equal((await send('{')).status, 400); assert.equal((await send('null')).status, 422); });
 test('bot arizasi CRM’ga bormaydi', async () => { got = null; assert.equal((await send({ ...good, sayt: 'spam' })).status, 200); assert.equal(got, null); });
-test('video bo‘laklab beriladi, tashqi fayl berilmaydi', async () => {
-  const r = await fetch(url + '/assets/film.mp4', { headers: { Range: 'bytes=0-99' } });
+test('fayl bo‘laklab beriladi, tashqi fayl berilmaydi', async () => {
+  const r = await fetch(url + '/assets/stol.webp', { headers: { Range: 'bytes=0-99' } });
   assert.equal(r.status, 206); assert.equal((await r.arrayBuffer()).byteLength, 100);
   assert.equal((await fetch(url + '/..%2fserver.js')).status, 404);
 });

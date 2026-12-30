@@ -4,20 +4,36 @@ const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelect
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', b === on));
 
-/* 1. Bosh sahna: tugma videoni o‘ynatadi */
-const film = $('#film'), holat = $('#holat'), yubor = $('#yubor');
-let kut;
+const once = (target, part, fn) => { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: part }); io.observe(target); };
+
+/* 1. Bosh sahna: tugma stoldagi qismlarni uchiradi (stol.js) */
+const sahna = $('#sahna'), holat = $('#holat'), yubor = $('#yubor'), uyumli = $('#uyumli');
+let kut, stol = null, tegdimi = false;
 const say = (h, t) => { holat.textContent = h; yubor.textContent = t; };
+const tayyor = () => say('Hisobot tayyor', 'Qayta ko‘rish');
+const oddiy = () => { stol = null; sahna.hidden = true; $('#fon').src = 'assets/kun.webp'; uyumli.style.opacity = 1; }; // WebGL bo‘lmasa, ikki rasm almashadi
 const run = () => {
-  clearTimeout(kut);
-  if (still) { film.currentTime = Math.max(0, (film.duration || 5) - 0.05); return say('Hisobot tayyor', 'Yuborish'); }
-  film.currentTime = 0;
+  clearTimeout(kut); tegdimi = true;
+  if (!stol) { uyumli.style.opacity = 0; return tayyor(); }
+  if (still) { stol.yakun(); return tayyor(); }
   say('AI ishlayapti…', 'Yuborish');
-  film.play().catch(() => say('Namuna', 'Yuborish'));
+  stol.boshla(tayyor);
 };
-film.addEventListener('ended', () => say('Hisobot tayyor', 'Qayta ko‘rish'));
 yubor.addEventListener('click', run);
-if (!still) kut = setTimeout(run, 2200);
+Stol.yarat(sahna, 'assets/').then((s) => {
+  stol = s; uyumli.style.transition = 'none';
+  if (uyumli.style.opacity === '0') s.yakun(); else if (!still) once(sahna, 0.45, () => { if (!tegdimi) kut = setTimeout(run, 1800); }); // telefonda stol ko‘ringanda boshlanadi
+  uyumli.style.opacity = 0;
+  sahna.addEventListener('sahna-yoq', oddiy);
+  if (still) return;
+  sahna.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') sahna.style.cursor = stol && stol.sichqon(e) ? 'pointer' : ''; });
+  sahna.addEventListener('pointerleave', () => stol && stol.sichqon(null));
+  sahna.addEventListener('click', (e) => { // bitta qismni bossa, faqat o‘sha uchadi
+    const qoldi = stol ? stol.bos(e) : 0; if (!qoldi) return;
+    clearTimeout(kut); tegdimi = true; say('Qo‘lda: yana ' + (qoldi - 1) + ' ta qoldi', 'AI’ga topshirish');
+    if (qoldi === 1) run();
+  });
+}).catch(oddiy);
 
 /* 2. Prompt sinovi: har bo‘lak bitta ortiqcha varaqni olib ketadi */
 const KASB = [
@@ -60,9 +76,12 @@ bits.forEach((b, i) => b.addEventListener('click', () => { tegdi = true; on[i] =
 if (still) { on = [true, true, true]; draw(); }
 
 /* 3. Ko‘ringanda: sinov o‘zi bir marta ishlaydi, oxirgi sahnada kech kiradi */
-const once = (target, part, fn) => { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: part }); io.observe(target); };
 once($('#uyum'), 0.6, () => { if (!still) [1, 0, 2].forEach((b, i) => setTimeout(() => { if (!tegdi) { on[b] = true; draw(); } }, 1100 + i * 1700)); });
-once($('.scene'), 0.45, () => $('.end').classList.add('dusk'));
+once($('.end'), 0.01, () => { // oxirgi sahna: varaq olinadi, noutbuk yopiladi, kech kiradi
+  if (still) return $('.end').classList.add('dusk');
+  Stol.yarat($('#oxirgi'), 'assets/', { tur: 'oxir' }).then((s) => { $('#kun').src = 'assets/bosh.webp'; return s; }).catch(() => { $('#oxirgi').hidden = true; })
+    .then((s) => once($('.scene'), 0.45, () => { s && s.boshla(); $('.end').classList.add('dusk'); }));
+});
 
 /* 4. Guruhlar: o‘tgan sana yashirinadi, shahar filtri, tanlov formaga o‘tadi */
 const t = new Date(), bugun = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, '0'), String(t.getDate()).padStart(2, '0')].join('-');

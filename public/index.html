@@ -16,7 +16,11 @@
 <body>
 
 <section class="hero" id="bosh">
-  <video id="film" class="film" src="assets/film.mp4" poster="assets/stol.webp" muted playsinline preload="auto" aria-label="Qog‘oz uyumi bosgan stol tozalanadi, ustida noutbuk va bitta hisobot varag‘i qoladi"></video>
+  <div class="film" role="img" aria-label="Qog‘oz uyumi bosgan stol tozalanadi, ustida noutbuk va bitta hisobot varag‘i qoladi">
+    <img id="fon" src="assets/bosh.webp" alt="">
+    <img id="uyumli" src="assets/stol.webp" alt="" fetchpriority="high">
+    <canvas id="sahna"></canvas>
+  </div>
   <div class="over">
     <header class="wrap top">
       <a class="name" href="#bosh">Najot Ta’lim</a>
@@ -136,7 +140,7 @@
 </main>
 
 <section class="end" id="oxir">
-  <div class="scene" aria-hidden="true"><img src="assets/kun.webp" alt="" loading="lazy"><img class="eve" src="assets/kech.webp" alt="" loading="lazy"></div>
+  <div class="scene" aria-hidden="true"><img id="kun" src="assets/kun.webp" alt="" loading="lazy"><canvas id="oxirgi"></canvas><img class="eve" src="assets/kech.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <form id="ariza" novalidate>
       <h2>Kurs sizga mosmi? Bepul maslahatda aniqlaymiz</h2>
@@ -170,6 +174,7 @@
   </div>
 </footer>
 <a class="bar" id="bar" href="#ariza" hidden>Bepul konsultatsiya olish</a>
+<script src="stol.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

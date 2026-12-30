@@ -23,4 +23,12 @@ Test: `npm test`
 - Narx: shu fayl, `class="price"`.
 - Prompt sinovi misollari: `public/app.js`, `KASB`.
 
-Rasmlar Nano Banana 3, video Kling 3.0 bilan yaratilgan. Shrift: Rethink Sans (OFL).
+## Stol sahnasi
+
+Video ishlatilmaydi. `public/stol.js` rasmdan qirqilgan 49 ta qismni (`assets/qismlar.webp`) WebGL’da harakatlantiradi.
+
+- Tezlik va navbat: fayl boshidagi `SOZ`.
+- Ekrandagi hisobot: `chizHisobot`.
+- WebGL yo‘q brauzerda ikki rasm (`stol.webp`, `kun.webp`) almashadi.
+
+Rasmlar Nano Banana 3 bilan yaratilgan. Shrift: Rethink Sans (OFL).
